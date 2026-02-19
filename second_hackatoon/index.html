@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Mass IT Hub | Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --saylani-green: #66b032;
+            --saylani-blue: #0057a8;
+            --white: #ffffff;
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f7f6; }
+        
+        /* Custom Styling */
+        .navbar { background-color: var(--saylani-blue) !important; }
+        .btn-primary { background-color: var(--saylani-blue); border: none; }
+        .btn-success { background-color: var(--saylani-green); border: none; }
+        .card-header { background-color: var(--saylani-blue); color: white; font-weight: 600; }
+        .nav-tabs .nav-link.active { border-bottom: 3px solid var(--saylani-green); color: var(--saylani-green) !important; }
+        
+        .hero-section { background: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; border-left: 5px solid var(--saylani-green); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="smit.png" alt="Saylani Logo" height="40"> 
+                <span class="ms-2 fw-bold">Mass IT Hub</span>
+            </a>
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="hero-section d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-0 text-dark">Welcome, <span id="userName" class="text-primary">Student</span>!</h3>
+                <p class="text-muted small">Campus Management & Support Portal</p>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-success p-2">Status: Active</span>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs mb-4 justify-content-center" id="myTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active fw-bold text-dark" id="lost-tab" data-bs-toggle="tab" data-bs-target="#lost-found">Lost & Found</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link fw-bold text-dark" id="complaints-tab" data-bs-toggle="tab" data-bs-target="#complaints">Complaints</button>
+            </li>
+            <li class="nav-item">                                       
+                <button class="nav-link fw-bold text-dark" id="volunteer-tab" data-bs-toggle="tab" data-bs-target="#volunteer">Volunteer</button>
+            </li>
+            
+        </ul>
+
+        <div class="tab-content" id="myTabContent"></div>
+            
+            <div class="tab-pane fade show active" id="lost-found">
+                <div class="d-flex justify-content-between mb-3">
+                    <h4>Recent Items</h4>
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#postItemModal">+ Post New Item</button>
+                </div>
+                <div class="row" id="lostFoundContainer">
+                    </div>
+            </div>
+
+            <div class="tab-pane fade" id="complaints">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header">Register a Complaint</div>
+                    <div class="card-body">
+                        <form id="complaintForm">
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" id="compCategory" required>
+                                    <option value="Internet">Internet/WiFi</option>
+                                    <option value="Electricity">Electricity</option>
+                                    <option value="Water">Water</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" id="compDesc" rows="3" placeholder="Describe the issue..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Submit Complaint</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="volunteer">
+                <div class="card shadow-sm border-0 text-center p-5">
+                    <h2 class="text-primary">Be a Change Maker</h2>
+                    <p>Register yourself for upcoming Saylani campus events.</p>
+                    <div class="mx-auto" style="max-width: 400px;">
+                        <input type="text" class="form-control mb-2" id="vName" placeholder="Full Name">
+                        <input type="text" class="form-control mb-2" id="vSkill" placeholder="Your Skills (e.g. Management, IT)">
+                        <button class="btn btn-success w-100" onclick="registerVolunteer()">Register Now</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="postItemModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Post Lost/Found Item</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="itemTitle" class="form-control mb-2" placeholder="Item Name (e.g. Black Wallet)">
+                    <textarea id="itemDesc" class="form-control mb-2" placeholder="Description & Location"></textarea>
+                    <select id="itemStatus" class="form-select mb-2">
+                        <option value="Lost">I Lost This</option>
+                        <option value="Found">I Found This</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" onclick="saveItem()">Post to Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
